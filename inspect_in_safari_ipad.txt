@@ -1,0 +1,23 @@
+inspect in safari ipad
+in app.blade.php , before </body> 
+<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+<script>
+  eruda.init({
+    defaultHeight: '50%', // can be px ('300px') or % ('50%')
+    autoScale: true       // scales font/buttons nicely
+  });
+</script>
+
+----
+OR
+---
+create new bookmark
+edit that bookmark urllink ->
+
+
+javascript:(function(){var script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/eruda';document.body.appendChild(script);script.onload=function(){eruda.init();};})();
+
+or
+
+javascript:(function%20()%20%7B%20var%20script%20=%20document.createElement('script');%20script.src=%22//cdn.jsdelivr.net/npm/eruda%22;%20document.body.appendChild(script);%20script.onload%20=%20function%20()%20%7B%20eruda.init()%20%7D%20%7D)();
+

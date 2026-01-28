@@ -1,0 +1,25 @@
+START TRANSACTION;
+INSERT INTO m_line (line_name, end_date, delete_flg)
+VALUES ("UA", "2099-12-31", 0);
+SET @line_id = LAST_INSERT_ID();
+
+INSERT INTO `m_line_color`
+(`line_id`,`color_name`,`display_order`,`color_image_name`,`color_image_path`,`end_date`,`delete_flg`)
+VALUES
+(@line_id,"アッシュベージュ",1,"UAアッシュベージュ.jpg","Edge/","2099-12-31",0),(@line_id,"ウォームグレー",2,"UAウォームグレー.jpg","Edge/","2099-12-31",0),(@line_id,"オニキスグレー",3,"UAオニキスグレー.jpg","Edge/","2099-12-31",0),(@line_id,"トープ",4,"UAトープ.jpg","Edge/","2099-12-31",0),(@line_id,"フォッググレー",5,"UAフォッググレー.jpg","Edge/","2099-12-31",0),(@line_id,"ブルーグレー",6,"UAブルーグレー.jpg","Edge/","2099-12-31",0),(@line_id,"プレミアムホワイト",7,"UAプレミアムホワイト.jpg","Edge/","2099-12-31",0),(@line_id,"ラーバグレー",8,"UAラーバグレー.jpg","Edge/","2099-12-31",0),(@line_id,"リードグリーン",9,"UAリードグリーン.jpg","Edge/","2099-12-31",0),(@line_id,"ローズグレー",10,"UAローズグレー.jpg","Edge/","2099-12-31",0),(@line_id,"未定",11,"UA未定.jpg","Edge/","2099-12-31",0);
+
+
+INSERT INTO m_material (
+  layout_name, layout_place, material_part, material_type,
+  rate, meramin_flg, amount, image_name, image_path, end_date, delete_flg
+)
+VALUES (
+  "kitchen", "base", "edge", "エバルト",
+  "1.0", 0, NULL, NULL, NULL, "2099-12-31", 0
+);
+SET @material_id = LAST_INSERT_ID();
+
+
+INSERT INTO m_material_line (material_id, line_id, delete_flg)
+VALUES (@material_id, @line_id, 0);
+COMMIT;

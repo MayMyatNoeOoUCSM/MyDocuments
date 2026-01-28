@@ -1,0 +1,34 @@
+# to see which services are running
+
+=> docker compose config --services
+
+# to see docker details
+
+=> docker ps
+
+# to byebug
+
+=>docker attach <containerID>
+
+# to enter bash
+
+=> docker exec -it <container_name_or_id> bash
+or
+=> docker exec -it <container_name_or_id> sh
+
+
+# to view gem list
+
+=> docker compose exec <serviceName> gem list
+
+# rails console
+=>docker exec -it 439206e8289a bundle exec rails c
+(OR)
+=> docker exec -it <container_name_or_id> bash
+=> rails console
+
+# copy file
+> docker cp mt_presentation-backend-1:/app/Gemfile.lock ./dockerGemfile.lock
+
+#to view version
+ docker compose exec backend gem list nokogiri

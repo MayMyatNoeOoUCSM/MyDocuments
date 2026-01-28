@@ -1,0 +1,18 @@
+git repo ပေါ်ကို project တင်နည်း
+1. Git repo new create
+2. Under project folder, call git bash
+   => git init
+   => git add.  (အကုန်ထဲ့တာ)
+   => git commit -m "commit names"
+   => git remote add origin https://github.com/<git username>/<reponame>
+   => git branch -M main
+   => git push -u origin main
+
+---
+
+
+
+
+
+
+

@@ -1,0 +1,27 @@
+If you want to investigate the full commit history for a specific line of code, use:
+git log -L <line_number>,<line_number>:<file>
+
+
+နောက်ဆုံးcommitကိုပြန်ဖျက်ချင်ရင်
+
+(file changesတွေပါအောင်Keeps all changes, but in unstaged files)
+-> git reset --mixed HEAD~1(OR)git reset HEAD~1
+
+
+(file changesတွေပါအောင်Keeps all changes)
+-> git reset --soft HEAD~1
+
+
+(file changesတွေDiscard all changes)
+-> git reset --hard HEAD~1
+
+
+နောက်ဆုံးမှာ 
+
+-> git push origin HEAD --force
+
+
+
+-------
+changesမရှိဘဲ upload arrowပေါ်နေရင်
+-> git pull --rebase

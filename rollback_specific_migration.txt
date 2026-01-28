@@ -1,0 +1,9 @@
+php artisan tinker
+
+require_once database_path('migrations/2025_10_14_164410_create_estimate_accessory_option_table.php');
+(new CreateEstimateAccessoryOptionTable())->down();
+
+SET FOREIGN_KEY_CHECKS = 0;
+DELETE FROM stg_db.migrations WHERE migration = '2025_10_14_164410_create_estimate_accessory_option_table' and id>0;
+
+SET FOREIGN_KEY_CHECKS = 1;

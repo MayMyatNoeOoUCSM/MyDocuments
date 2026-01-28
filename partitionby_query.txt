@@ -1,0 +1,19 @@
+WITH unique_history AS (
+    SELECT 
+        koh.*,
+        COUNT(*) OVER (PARTITION BY ko_number) AS record_count
+    FROM 
+        stg_db.ko_equipments_history koh
+)
+SELECT 
+    uh.ko_number,
+    ko.hinban,
+    ko.expiration_months,
+    uh.expiration_months_correction,
+    ko.delivery_days,
+    uh.delivery_days_correction,
+    ko.create_date
+FROM unique_history AS uh
+JOIN stg_db.ko_equipments AS ko 
+    ON ko.ko_number = uh.ko_number
+WHERE uh.record_count = 1;

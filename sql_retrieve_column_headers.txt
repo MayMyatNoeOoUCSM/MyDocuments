@@ -1,0 +1,10 @@
+Insert into stg_db.estimate_ko(estimate_no,ko_equipment_id,ko_number,ko_product_number,ko_equipment_code,ko_supplier_name,ko_equipment_quantity,ko_product_name,ko_equipment_price,ko_equipment_amount,ko_equipment_bikou,ko_gojitsu_nouhin_flg,ko_kaigai_flg,ko_other_expenses,delete_flg,create_user_id,create_date,update_user_id,update_date,delete_user_id,delete_date)
+select '0000000324',ko_equipment_id,ko_number,ko_product_number,ko_equipment_code,ko_supplier_name,ko_equipment_quantity,ko_product_name,ko_equipment_price,ko_equipment_amount,ko_equipment_bikou,ko_gojitsu_nouhin_flg,ko_kaigai_flg,ko_other_expenses,delete_flg,create_user_id,create_date,update_user_id,update_date,delete_user_id,delete_date
+from stg_db.estimate_ko
+where estimate_no='0000000243';
+
+SELECT GROUP_CONCAT(COLUMN_NAME)
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'estimate_ko'
+  AND TABLE_SCHEMA = 'stg_db'
+  AND COLUMN_NAME != 'id';
